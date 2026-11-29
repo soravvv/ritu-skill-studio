@@ -1,0 +1,2 @@
+# React starter
+Use Node.js 22 and npm. In this directory run `npm install`, `npm run dev`, then open the localhost URL printed by Vite. Run `npm run lint`, `npm run build`, and `npm run preview` for final checks. The initial components intentionally contain only a minimal structure. Implement the design and update this README with actual component structure, dependencies and deployment steps. For Vercel or Netlify use npm run build and dist as the output directory.
