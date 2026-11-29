@@ -1,0 +1,117 @@
+.header {
+  position: relative;
+  z-index: 10;
+  background: var(--color-surface);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 4.75rem; /* 76px header from the designs */
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--target-min);
+  border-radius: var(--radius-control);
+  color: var(--color-text);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.toggle {
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.toggle[aria-expanded="true"] {
+  border-color: var(--color-border);
+}
+
+/* Mobile: dropdown panel under the header. */
+.list {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: var(--gutter);
+  left: var(--gutter);
+  margin: 0;
+  padding: var(--space-2);
+  list-style: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 12px 24px rgb(32 53 47 / 12%);
+}
+
+.list[data-open="true"] {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.link,
+.ctaLink {
+  display: flex;
+  align-items: center;
+  min-height: var(--button-height);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-control);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.ctaLink {
+  composes: button from "../../styles/shared.module.css";
+  width: 100%; /* full-width in the mobile menu */
+}
+
+/* >= 768px: links always visible, CTA styled as a button. */
+@media (min-width: 48rem) {
+  .toggle {
+    display: none;
+  }
+
+  .list,
+  .list[data-open="true"] {
+    display: flex;
+    position: static;
+    align-items: center;
+    gap: var(--space-6);
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .ctaLink {
+    width: auto;
+    min-width: 12rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .list,
+  .list[data-open="true"] {
+    gap: var(--space-8);
+  }
+
+  .ctaLink {
+    min-width: 15.625rem; /* 250px button on the 1440 design */
+  }
+}

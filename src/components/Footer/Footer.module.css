@@ -1,0 +1,6 @@
+.footer {
+  padding-block: var(--space-6);
+  background: var(--color-text);
+  color: var(--color-surface);
+  font-size: 0.875rem;
+}
